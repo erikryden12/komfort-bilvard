@@ -41,6 +41,9 @@ const KEMTVATT_TILLAGG: Tillagg = { id: "kemtvatt-4-saten", label: "Kemtvätt av
 /** Kemtvätt per säte. Visas bara i prislistorna; på /boka skriver kunden enstaka säten i meddelandet. */
 export const KEMTVATT_PER_SATE = { label: "Kemtvätt per säte", pris: 250 };
 
+/** Batch 14b: hämtningen inom centrala Örebro är gratis när jobbet kostar över beloppet (Goran via Oscar 2026-11-21, bara inom Örebro enligt Oscar 2026-11-23). Beloppet står bara här. */
+export const GRATIS_HAMTNING_OVER = 2000;
+
 const LACKSKYDD_TILLAGG: Tillagg[] = [
   { id: "lackskydd-3", label: "Lackskydd 3 år", pris: 2995, grupp: "lackskydd" },
   { id: "lackskydd-5", label: "Lackskydd 5 år", pris: 3795, grupp: "lackskydd" },
@@ -68,6 +71,14 @@ export const tjanstpriser: Tjanstpris[] = [
     tillagg: [],
     bokningsbar: true,
   },
+  // Batch 14b: motortvätten bokad för sig (Goran via Oscar 2026-11-21). Ingen hämtning, som tvättarna.
+  {
+    id: "motortvatt-utan-tvatt",
+    namn: "Motortvätt utan tvätt",
+    pris: 599,
+    tillagg: [],
+    bokningsbar: true,
+  },
   {
     id: "helrekond",
     namn: "Helrekond med 6 månaders lackförsegling",
@@ -88,6 +99,14 @@ export const tjanstpriser: Tjanstpris[] = [
       { id: "1-stegspolering", label: "1-stegspolering", pris: 1495, grupp: "polering" },
       KEMTVATT_TILLAGG,
     ],
+    bokningsbar: true,
+  },
+  // Batch 14b: Säljklar, in- och utvändigt med lätt polering, samma pris för alla bilstorlekar (prismötet 2026-12-03, Oscar 2026-12-12).
+  {
+    id: "saljklar",
+    namn: "Säljklar, rekond inför bilförsäljning",
+    pris: 1995,
+    tillagg: [],
     bokningsbar: true,
   },
   {
@@ -140,7 +159,7 @@ export const tjanstpriser: Tjanstpris[] = [
       rader: [
         { id: "centrala", label: "Inom centrala Örebro", pris: 200 },
         { id: "start", label: "Utanför Örebro, startavgift", pris: 300 },
-        { id: "mil", label: "Utanför Örebro, per mil", pris: 30 },
+        { id: "mil", label: "Utanför Örebro, per mil tur och retur", pris: 30 },
       ],
     },
     tillagg: [],
@@ -281,6 +300,13 @@ const komplettGrupp = (): Prisgrupp => {
   };
 };
 
+/** Hämtningens rader med gratisraden efter priset inom centrala Örebro (batch 14b). */
+const hamtningRader = () => {
+  const r = rader(p("hamtning"));
+  r.splice(1, 0, { label: `Inom centrala Örebro, när jobbet kostar över ${kr(GRATIS_HAMTNING_OVER)} kr`, pris: "gratis" });
+  return r;
+};
+
 /** Prislista och från-pris per tjänstesida (sökväg under /tjanster, t.ex. "polering/repborttagning"). */
 export const sidPriser: Record<string, { fran: number; grupper: Prisgrupp[]; fotnot?: string | null }> = {
   biltvatt: {
@@ -289,6 +315,8 @@ export const sidPriser: Record<string, { fran: number; grupper: Prisgrupp[]; fot
       { rubrik: p("handtvatt-in-ut").namn, rader: rader(p("handtvatt-in-ut")) },
       { rubrik: p("utvandig-handtvatt").namn, rader: rader(p("utvandig-handtvatt")) },
       { rubrik: p("invandig-tvatt").namn, rader: [{ label: p("invandig-tvatt").namn, pris: `${kr(p("invandig-tvatt").pris!)} kr` }] },
+      // Batch 14b
+      { rubrik: p("motortvatt-utan-tvatt").namn, rader: [{ label: p("motortvatt-utan-tvatt").namn, pris: `${kr(p("motortvatt-utan-tvatt").pris!)} kr` }] },
       { rubrik: "Tillägg", rader: tillaggRader(p("utvandig-handtvatt")) },
     ],
   },
@@ -328,7 +356,7 @@ export const sidPriser: Record<string, { fran: number; grupper: Prisgrupp[]; fot
   "hamtning-och-lamning": {
     // Från-priset är det fasta priset inom centrala Örebro, inte milavgiften.
     fran: p("hamtning").val!.rader[0].pris,
-    grupper: [{ rader: rader(p("hamtning")) }],
+    grupper: [{ rader: hamtningRader() }],
     fotnot: "* Utanför Örebro avrundas priset till närmaste tiotal.",
   },
   "polering/repborttagning": {
@@ -364,8 +392,16 @@ export const sidPriser: Record<string, { fran: number; grupper: Prisgrupp[]; fot
   // Batch 05
   "biltvatt/motortvatt": {
     fran: p("utvandig-handtvatt").tillagg.find((x) => x.id === "motortvatt")!.pris,
-    grupper: [{ rader: [{ label: "Motortvätt, som tillägg", pris: `${kr(p("utvandig-handtvatt").tillagg.find((x) => x.id === "motortvatt")!.pris)} kr` }] }],
-    fotnot: "* Tillägg till utvändig handtvätt, handtvätt in- och utvändigt och helrekond.",
+    // Från-priset i heron är tilläggspriset. Batch 14b: raden för motortvätt utan tvätt under.
+    grupper: [
+      {
+        rader: [
+          { label: "Motortvätt, som tillägg", pris: `${kr(p("utvandig-handtvatt").tillagg.find((x) => x.id === "motortvatt")!.pris)} kr` },
+          { label: p("motortvatt-utan-tvatt").namn, pris: `${kr(p("motortvatt-utan-tvatt").pris!)} kr` },
+        ],
+      },
+    ],
+    fotnot: "* Tilläggspriset gäller med utvändig handtvätt, handtvätt in- och utvändigt eller helrekond.",
   },
   "biltvatt/asfalt-och-flygrost": {
     fran: p("utvandig-handtvatt").tillagg.find((x) => x.id === "asfalt")!.pris,
@@ -381,7 +417,9 @@ export const sidPriser: Record<string, { fran: number; grupper: Prisgrupp[]; fot
   "rekonditionering/infor-bilforsaljning": {
     fran: franPris(p("helrekond")),
     grupper: [
-      { rader: rader(p("helrekond")) },
+      // Batch 14b: Säljklar först, sedan helrekonden med rubrik från namnet.
+      { rubrik: "Säljklar", rader: [{ label: "In- och utvändigt med lätt polering", pris: `${kr(p("saljklar").pris!)} kr` }] },
+      { rubrik: p("helrekond").namn, rader: rader(p("helrekond")) },
       { rubrik: "Tillägg", rader: tillaggMedKemtvatt(p("helrekond")) },
       {
         rubrik: "Fler tjänster",
@@ -442,8 +480,8 @@ const sp = (nyckel: string) => sidPriser[nyckel];
  */
 export const prissidan: Prisavsnitt[] = [
   { id: "biltvatt", grupper: sp("biltvatt").grupper },
-  // Utan den sista gruppen (det kompletta paketet).
-  { id: "rekond", grupper: sp("rekonditionering").grupper.slice(0, -1) },
+  // Utan den sista gruppen (det kompletta paketet). Batch 14b: Säljklar-gruppen från Rekond inför bilförsäljning sist.
+  { id: "rekond", grupper: [...sp("rekonditionering").grupper.slice(0, -1), sp("rekonditionering/infor-bilforsaljning").grupper[0]] },
   { id: "invandig-rekond", grupper: sp("invandig-rekond").grupper },
   { id: "kemtvatt", grupper: sp("invandig-rekond/kemtvatt-kladsel").grupper, fotnot: sp("invandig-rekond/kemtvatt-kladsel").fotnot },
   // Bara steg och pickup/van, utan gruppen Tillägg.

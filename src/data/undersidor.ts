@@ -30,16 +30,16 @@ export const undersidor: Tjanst[] = [
       "Slutkontroll innan bilen lämnas tillbaka",
     ],
     faq: [
-      { q: "Vad kostar hämtning och lämning?", a: "Inom centrala Örebro är priset fast, och utanför Örebro beror det på avståndet. Priserna står i prislistan, och vi bekräftar alltid priset när vi bokar in dig." },
+      { q: "Vad kostar hämtning och lämning?", a: "Inom centrala Örebro är priset fast, och för större jobb är hämtningen gratis. Utanför Örebro beror priset på avståndet. Priserna står i prislistan, och vi bekräftar alltid priset när vi bokar in dig." },
       { q: "Kan ni göra jobbet hemma hos mig?", a: "Nej. Allt arbete görs i vår lokal, där vi har utrustningen. Det vi erbjuder är att hämta bilen och köra tillbaka den när jobbet är gjort." },
       { q: "Hur går överlämningen till?", a: "Den som hämtar din bil kommer i sin egen bil och låter den stå hos dig, utan nycklar, tills din bil är tillbaka. Du lämnar dina nycklar till oss, och tiderna bestämmer vi tillsammans." },
-      { q: "Hämtar ni utanför Örebro?", a: "Ja. Utanför Örebro tar vi en startavgift och en avgift per mil, och priset avrundas till närmaste tiotal. Vi servar bland annat [Kumla](/omraden/kumla) och [Hallsberg](/omraden/hallsberg)." },
+      { q: "Hämtar ni utanför Örebro?", a: "Ja. Utanför Örebro tar vi en startavgift och en avgift per mil, där milen räknas tur och retur, och priset avrundas till närmaste tiotal. Vi servar bland annat [Kumla](/omraden/kumla) och [Hallsberg](/omraden/hallsberg)." },
       { q: "Hur bokar jag hämtning?", a: "Kryssa i rutan för hämtning på bokningssidan, skriv det i kontaktformuläret eller säg det när du ringer 076-035 38 08." },
     ],
     pricing: {
       fromPrice: fran("hamtning-och-lamning"),
       unit: "kr",
-      note: "Inom centrala Örebro. Utanför Örebro enligt prislistan.",
+      note: "Inom centrala Örebro, gratis för större jobb. Utanför Örebro enligt prislistan.",
     },
     sida: {
       title: "Hämtning och lämning av bil Örebro | Bilvård med hämtning i Örebro",
@@ -50,7 +50,7 @@ export const undersidor: Tjanst[] = [
       ],
       ingarH2: "Vad ingår i hämtning och lämning?",
       prisH2: "Pris för hämtning och lämning",
-      prisText: "Inom centrala Örebro kostar hämtning och lämning ett fast pris. Utanför Örebro tar vi en startavgift och en avgift per mil, och summan avrundas till närmaste tiotal. Priserna ser du i prislistan. På [bokningssidan](/boka) kryssar du i rutan för hämtning, så bekräftar vi priset när vi hör av oss. Ska vi hämta flera bilar åt ett företag kommer vi överens om upplägget och priset, se [bilvård för företag](/tjanster/foretag).",
+      prisText: "Inom centrala Örebro kostar hämtning och lämning ett fast pris, och när jobbet når upp till gränsen i prislistan är den gratis. Utanför Örebro tar vi en startavgift och en avgift per mil, räknat tur och retur, och summan avrundas till närmaste tiotal. Priserna ser du i prislistan. På [bokningssidan](/boka) kryssar du i rutan för hämtning, så bekräftar vi priset när vi hör av oss. Ska vi hämta flera bilar åt ett företag kommer vi överens om upplägget och priset, se [bilvård för företag](/tjanster/foretag).",
       sektioner: [
         {
           h2: "Så går hämtningen till",
@@ -355,13 +355,13 @@ export const undersidor: Tjanst[] = [
     foralder: "biltvatt",
     num: "04",
     title: "Motortvätt",
-    metaDesc: "Motortvätt i Örebro som tillägg till handtvätt eller helrekond. Medlet skyddar elektronik och kablar, och vi har gjort över 100 motortvättar. Ring 076-035 38 08.",
+    metaDesc: "Motortvätt i Örebro, för sig eller som tillägg till handtvätt eller helrekond. Medlet skyddar elektronik och kablar, och vi har gjort över 100 motortvättar. Ring 076-035 38 08.",
     hero: "Motortvätt Örebro",
-    intro: "Motortvätt är ett tillägg där vi tvättar bort smuts, damm och vägsalt som har samlats i motorrummet. Medlet vi använder lägger sig runt elektronik och kablar och skyddar dem medan vi arbetar, så att motorrummet kan bli rent utan att allt behöver täckas över.",
+    intro: "Vid en motortvätt tvättar vi bort smuts, damm och vägsalt som har samlats i motorrummet. Medlet vi använder lägger sig runt elektronik och kablar och skyddar dem medan vi arbetar, så att motorrummet kan bli rent utan att allt behöver täckas över.",
     included: [
       { heading: "Rengöring av motorrummet", text: "Smuts, damm och vägsalt som har fastnat runt motorn tvättas bort." },
       { heading: "Skydd för elektroniken", text: "Medlet lägger sig runt elektronik och kablar och skyddar dem medan vi tvättar." },
-      { heading: "Vid samma besök", text: "Motortvätten görs när bilen ändå är här för handtvätt eller helrekond." },
+      { heading: "Vid samma besök", text: "Lägg till motortvätten när bilen ändå är här för handtvätt eller helrekond, eller boka den för sig." },
       { heading: "Över 100 motortvättar", text: "Vi har gjort över 100 motortvättar utan problem." },
     ],
     why: [
@@ -372,27 +372,27 @@ export const undersidor: Tjanst[] = [
     ],
     faq: [
       { q: "Kan motortvätt skada elektroniken?", a: "Medlet vi använder lägger sig runt elektronik och kablar och skyddar dem. Vi har gjort över 100 motortvättar utan problem." },
-      { q: "Kan jag boka motortvätt utan tvätt?", a: "Motortvätten är ett tillägg till handtvätten och helrekonden. Vill du bara tvätta motorn, ring 076-035 38 08 och fråga vad som går." },
+      { q: "Kan jag boka motortvätt utan tvätt?", a: "Ja. Motortvätten går att boka för sig, och som tillägg till handtvätten eller helrekonden kostar den mindre. Båda priserna står i prislistan." },
       { q: "Ingår motortvätt i helrekonden?", a: "Nej, den är ett tillägg. Du väljer den bland tilläggen när du bokar helrekond." },
       { q: "Hur ofta behöver motorn tvättas?", a: "Inte lika ofta som resten av bilen. Bra tillfällen är efter vintern, när vägsaltet ska bort, och innan bilen ska säljas." },
-      { q: "Vad kostar motortvätt?", a: "Motortvätten har ett fast pris som tillägg, och du hittar det i prislistan. På bokningssidan ser du vad det blir tillsammans med tvätten." },
+      { q: "Vad kostar motortvätt?", a: "Som tillägg till tvätten eller helrekonden kostar motortvätten mindre än bokad för sig. Prislistan visar båda priserna, och bokningssidan räknar ut summan åt dig." },
     ],
     pricing: {
       fromPrice: fran("biltvatt/motortvatt"),
       unit: "kr",
-      note: "Till handtvätten eller helrekonden.",
+      note: "Till handtvätten eller helrekonden. Bokad för sig kostar den mer.",
       prefix: "Tillägg",
     },
     sida: {
       title: "Motortvätt Örebro | Tvätt av motorrummet i Örebro",
       h1: "Motortvätt Örebro",
       intro: [
-        "Motortvätt är ett tillägg där vi tvättar bort smuts, damm och vägsalt som har samlats i motorrummet. Medlet vi använder lägger sig runt elektronik och kablar och skyddar dem medan vi arbetar, så att motorrummet kan bli rent utan att allt behöver täckas över.",
-        "Du lägger till motortvätten när du bokar [biltvätt](/tjanster/biltvatt) eller [helrekond](/tjanster/rekonditionering), så blir bilen ren även under huven vid samma besök. Allt vi gör inom [bilvård](/) hittar du på startsidan.",
+        "Vid en motortvätt tvättar vi bort smuts, damm och vägsalt som har samlats i motorrummet. Medlet vi använder lägger sig runt elektronik och kablar och skyddar dem medan vi arbetar, så att motorrummet kan bli rent utan att allt behöver täckas över.",
+        "Motortvätten bokar du för sig, eller så lägger du till den när du bokar [biltvätt](/tjanster/biltvatt) eller [helrekond](/tjanster/rekonditionering), så att bilen blir ren även under huven vid samma besök. Allt vi gör inom [bilvård](/) hittar du på startsidan.",
       ],
       ingarH2: "Vad ingår i en motortvätt?",
       prisH2: "Pris för motortvätt",
-      prisText: "Motortvätten har ett fast pris, och det är detsamma oavsett om du lägger den till handtvätten eller till helrekonden. Priset hittar du i prislistan, och på [bokningssidan](/boka) väljer du motortvätt bland tilläggen och ser ett uppskattat pris för hela besöket.",
+      prisText: "Som tillägg har motortvätten ett fast pris, och det är detsamma oavsett om du lägger den till handtvätten eller till helrekonden. Bokad för sig, utan tvätt, kostar den lite mer. Priserna hittar du i prislistan, och på [bokningssidan](/boka) väljer du motortvätt som egen tjänst eller bland tilläggen och ser ett uppskattat pris för hela besöket.",
       sektioner: [
         { h2: "Varför tvätta motorn?", stycken: ["I motorrummet samlas damm, löv, olja och vägsalt, och det märks sällan förrän motorhuven öppnas. När motorrummet är rent är det lättare att upptäcka läckor av olja eller kylarvätska i tid, och den som servar bilen får en renare arbetsplats. Vägsalt som får ligga kvar kan dessutom bidra till rost på metalldelar."] },
         { h2: "Är motortvätt säkert för elektroniken?", stycken: ["Vatten och elektronik är en vanlig oro när det gäller motortvätt, och därför brukar generator, säkringsdosa och luftintag täckas över med plast. Medlet vi använder lägger sig i stället som ett skydd runt elektronik och kablar under tvätten, så vi behöver inte täcka över allt. Vi har gjort över 100 motortvättar, och ingen av dem har gett problem."] },
@@ -404,7 +404,7 @@ export const undersidor: Tjanst[] = [
       hitta: { h2: "Hitta till oss", stycken: ["Vi håller till på Lindtorpsvägen 10 i Södra Lindhult. Närmaste avfart från E20 är nummer 110, Adolfsberg."] },
       faqH2: "Vanliga frågor om motortvätt",
       bokaH2: "Boka motortvätt i Örebro",
-      bokaText: "Lägg till motortvätt när du bokar tvätt eller helrekond på bokningssidan, eller ring 076-035 38 08.",
+      bokaText: "Boka motortvätten för sig eller lägg till den när du bokar tvätt eller helrekond på bokningssidan, eller ring 076-035 38 08.",
     },
   },
   // Batch 05, sida 2/5
@@ -487,7 +487,7 @@ export const undersidor: Tjanst[] = [
     ],
     faq: [
       { q: "Lönar det sig att rekonda bilen före försäljningen?", a: "En ren och välskött bil ger ett bättre första intryck och kan höja andrahandsvärdet. Hur mycket det påverkar priset beror på bilen och på marknaden." },
-      { q: "Ingår polering?", a: "Nej, polering är ett tillägg. Är lacken matt eller full av fina repor kan du lägga till en 1-stegspolering." },
+      { q: "Ingår polering?", a: "I Säljklar ingår en lätt polering av hela bilen. I helrekonden ingår ingen polering, men är lacken matt eller full av fina repor kan du lägga till en 1-stegspolering." },
       { q: "Kan ni ta bort repor innan försäljningen?", a: "En enstaka repa i klarlacket kan vi ofta ta bort utan att hela lacken behöver poleras, och stenskott lagar vi också. Har bilen många repor är en 1-stegspolering ett bättre val." },
       { q: "Kan ni ta bort lukt från husdjur?", a: "I de flesta fall, ja. Vi använder enzymatiska medel mot lukt från husdjur." },
       { q: "Kan ni hämta bilen hos mig?", a: "Ja. Säg till när du bokar, så kan vi hämta bilen hos dig. Avgiften för hämtningen beror på var du bor." },
@@ -502,12 +502,13 @@ export const undersidor: Tjanst[] = [
       h1: "Rekond inför bilförsäljning Örebro",
       intro: [
         "När bilen ska säljas är första intrycket viktigt, både på bilderna i annonsen och när köparen kommer och tittar. Vid en rekond inför bilförsäljning får bilen en ren och blank lack och en fräsch kupé, och en välskött bil kan höja andrahandsvärdet.",
-        "Grunden är vår helrekond, som omfattar både utsidan och kupén. Sedan lägger du till det som just din bil behöver. Läs mer om [bilrekond](/tjanster/rekonditionering) och om [KOM-fort Bilvård i Örebro](/).",
+        "Du väljer mellan Säljklar, som gör bilen ren in- och utvändigt och ger hela lacken en lätt polering, och vår helrekond, där du lägger till det som just din bil behöver. Läs mer om [bilrekond](/tjanster/rekonditionering) och om [KOM-fort Bilvård i Örebro](/).",
       ],
       ingarH2: "Vad ingår i en rekond inför bilförsäljning?",
       prisH2: "Pris för rekond inför bilförsäljning",
-      prisText: "Priset utgår från helrekonden och följer bilens storlek. Tilläggen har fasta priser, och allt står i prislistan. På [bokningssidan](/boka) räknar du fram ett uppskattat pris med helrekond, bilstorlek och tillägg.",
+      prisText: "Säljklar har ett fast pris. Väljer du i stället helrekonden följer priset bilens storlek, och tilläggen har fasta priser. Priserna står i prislistan, och [bokningssidan](/boka) låter dig välja Säljklar eller räkna fram ett uppskattat pris med helrekond, bilstorlek och tillägg.",
       sektioner: [
+        { h2: "Säljklar: lätt polering inför försäljningen", stycken: ["Säljklar är vårt paket för dig som ska sälja bilen. Vi gör bilen ren både in- och utvändigt och polerar hela lacken lätt, så att glansen kommer tillbaka och de riktigt ytliga reporna försvinner. Djupa repor blir kvar. Säljklar har ett fast pris, och du väljer det som tjänst på bokningssidan."] },
         { h2: "Det här märker köparen först", stycken: ["Fläckar på sätena, lukt i kupén, matt lack med repor och gula strålkastare drar ner intrycket, även när bilen är i bra skick tekniskt. Mycket av det går att åtgärda. Kemtvätt hjälper mot fläckar i tyget, [polering](/tjanster/polering) ger lacken glansen tillbaka och vid en strålkastarpolering blir strålkastarna klara igen. Husdjurslukt försvinner i de flesta fall med enzymatiska medel."] },
         { h2: "Helrekond eller invändig rekond?", stycken: ["Ska bilen säljas rekommenderar vi helrekonden, eftersom köparen ser både lacken och kupén. Är utsidan redan i fint skick och det bara är insidan som behöver fräschas upp räcker det med en [invändig rekond](/tjanster/invandig-rekond). Ska en leasingbil lämnas tillbaka passar [rekond inför leasingåterlämning](/tjanster/rekonditionering/leasingaterlamning). Har du en bilhandel och vill få flera bilar klara för försäljning, se [rekond för bilhandlare](/tjanster/foretag/bilhandlare)."] },
         { h2: "Gör rekonden innan du fotograferar bilen", stycken: ["Boka rekonden innan du tar bilderna till annonsen, så att bilen ser likadan ut på bild som när köparen kommer. En helrekond tar upp till 4 timmar, och med en 1-stegspolering blir det ungefär åtta. Lägger du till kemtvätt av sätena står bilen helst kvar över natten, så att sätena hinner torka. Med en polering i två steg blir bilen kvar hos oss i minst två dygn, så planera in det i god tid."] },
@@ -602,7 +603,7 @@ export const undersidor: Tjanst[] = [
       { q: "Har ni F-skatt?", a: "Ja, KOM-fort Bilvård AB har F-skatt." },
       { q: "Vad kostar bilvård för ett företag?", a: "Det beror på vilka behandlingar det gäller och hur många bilar. Priset kommer vi överens om, och paketpris finns." },
       { q: "Tar ni emot företag med bara en bil?", a: "Ja. Alla företag är välkomna, med en bil eller med flera." },
-      { q: "Kan ni hämta företagets bilar?", a: "Det går bra, vi kan hämta bilen hos dig. Gäller det flera bilar bestämmer vi tillsammans hur hämtningen går till." },
+      { q: "Kan ni hämta företagets bilar?", a: "Det går bra, vi kan hämta bilen hos dig. Gäller det flera bilar hämtar vi upp till tre åt gången: tre av oss kommer i en bil och kör var sin av era bilar till oss." },
     ],
     sida: {
       title: "Bilvård för företag Örebro | Rekond och handtvätt för företagsbilar i Örebro",
@@ -618,7 +619,7 @@ export const undersidor: Tjanst[] = [
       prisText: "Vad det kostar för ett företag beror på vilka behandlingar som behövs, hur många bilar det gäller och hur ofta. Priset bestämmer vi tillsammans, och paketpris finns. Prislistan för alla tjänster hittar du under [priser](/priser).",
       sektioner: [
         { h2: "Vilka företag tar vi emot?", stycken: ["Alla. Det kan vara en hantverkare med en pickup eller van, ett kontor med några tjänstebilar, en bilhandlare som ska sälja eller ett leasingbolag som får tillbaka bilar. Vi har redan företagskunder, och deras bilar får samma noggranna behandling som alla andra. Hela vår bilvård i Örebro går att boka för företagets bilar."] },
-        { h2: "Så går det till", stycken: ["Ring eller skicka en förfrågan och berätta vilka bilar det gäller och vad de behöver, så bestämmer vi tider tillsammans. Bilarna kan du lämna själv, men vi kan också [hämta bilen hos dig](/tjanster/hamtning-och-lamning). Ska flera bilar hämtas kommer vi överens om upplägget."] },
+        { h2: "Så går det till", stycken: ["Ring eller skicka en förfrågan och berätta vilka bilar det gäller och vad de behöver, så bestämmer vi tider tillsammans. Bilarna kan du lämna själv, men vi kan också [hämta bilen hos dig](/tjanster/hamtning-och-lamning). Ska flera bilar hämtas tar vi upp till tre åt gången, och resten av upplägget kommer vi överens om."] },
         { h2: "Hur snabbt är bilarna klara?", stycken: ["Det beror på vad som ska göras. En utvändig [handtvätt](/tjanster/biltvatt) tar 30-40 minuter, en invändig rekond 2-4 timmar och en [bilrekond](/tjanster/rekonditionering) upp till 4 timmar. Med kemtvätt av sätena bör bilen stå kvar till dagen efter, eftersom tyget behöver torka. Även den största behandlingen är klar på högst 72 timmar."] },
         { h2: "Bilvård för företag i hela Örebro", stycken: ["Från [Mosås](/omraden/mosas) i söder är det cirka tio minuter till oss, och från [Tybble](/omraden/tybble) i östra Örebro ungefär en kvart. Vi servar även Adolfsberg, Marieberg, Hovsta, Mellringe, Oxhagen, Baronbackarna, Kumla och Hallsberg."] },
       ],
@@ -702,7 +703,7 @@ export const undersidor: Tjanst[] = [
       "Varje bil fotograferas vid slutkontrollen",
     ],
     faq: [
-      { q: "Hur snabbt är en bil klar?", a: "Utan tillägg tar en helrekond upp till 4 timmar. Den största behandlingen är klar inom 72 timmar." },
+      { q: "Hur snabbt är en bil klar?", a: "En helrekond utan tillägg tar upp till 4 timmar, och lämnar du bilen på morgonen kan den vara klar samma dag, om den står hos oss i minst 8 timmar. Den största behandlingen är klar inom 72 timmar." },
       { q: "Kan ni ta bort repor och stenskott?", a: "De flesta repor i klarlacket kan tas bort, och stenskott lagar vi. Går repan ner till plåten behöver ytan lackeras, och lackering gör vi inte." },
       { q: "Ingår polering i rekonden?", a: "Nej, den lägger du till. En 1-stegspolering passar när lacken är matt eller har många fina repor." },
       { q: "Kan vi betala mot faktura?", a: "Ja, det går bra för bilhandlare och andra företag. Vi har också F-skatt." },
@@ -721,7 +722,7 @@ export const undersidor: Tjanst[] = [
         { h2: "Lack, repor och strålkastare", stycken: ["Matt lack med fina repor och swirlmärken blir blank igen med en [polering](/tjanster/polering). Har bilen bara en eller ett par repor i klarlacket räcker [repborttagning](/tjanster/polering/repborttagning), så slipper du polera hela lacken, och stenskott lagar vi också. Gula strålkastare blir klara igen med en [strålkastarpolering](/tjanster/polering/stralkastarpolering), där vi våtslipar, polerar och avslutar med UV-skydd."] },
         { h2: "Motorrum och kupé", stycken: ["Ett rent motorrum gör intryck när kunden öppnar huven. Vid en [motortvätt](/tjanster/biltvatt/motortvatt) skyddar själva medlet elektroniken och kablarna, och vi har tvättat över 100 motorer utan problem. I kupén lyfter kemtvätt djupa fläckar ur sätena, och enzymatiska medel hjälper mot husdjurslukt i de flesta fall."] },
         { h2: "Hur snabbt är bilen klar?", stycken: ["Det beror på vad bilen behöver. Räkna med upp till 4 timmar för en helrekond och ungefär åtta med 1-stegspolering. Efter kemtvätt av sätena står bilen kvar till nästa dag, och en 2-stegspolering kräver minst två dygn. Den mest omfattande behandlingen tar som längst 72 timmar, så du vet när bilen kan ställas ut."] },
-        { h2: "Rekond för bilhandlare i hela Örebro", stycken: ["Från [Baronbackarna](/omraden/baronbackarna) och [Mellringe](/omraden/mellringe) är det drygt tio minuter hit via Västerleden. Vi kan hämta bilen hos dig, och hämtning av flera bilar sker efter överenskommelse. Säljer du i stället din egen bil privat passar [rekond inför bilförsäljning](/tjanster/rekonditionering/infor-bilforsaljning). Vi servar även Adolfsberg, Marieberg, Hovsta, Tybble, Oxhagen och Mosås, liksom Kumla och Hallsberg."] },
+        { h2: "Rekond för bilhandlare i hela Örebro", stycken: ["Från [Baronbackarna](/omraden/baronbackarna) och [Mellringe](/omraden/mellringe) är det drygt tio minuter hit via Västerleden. Vi kan hämta bilen hos dig, och vi tar gärna tre bilar på en gång. Säljer du i stället din egen bil privat passar [rekond inför bilförsäljning](/tjanster/rekonditionering/infor-bilforsaljning). Vi servar även Adolfsberg, Marieberg, Hovsta, Tybble, Oxhagen och Mosås, liksom Kumla och Hallsberg."] },
       ],
       varforH2: "Varför välja KOM-fort?",
       hitta: { h2: "Hitta till oss", stycken: ["Vi håller till i Södra Lindhult på Lindtorpsvägen 10, nära avfart 110 Adolfsberg på E20."] },
@@ -771,7 +772,7 @@ export const undersidor: Tjanst[] = [
         { h2: "När bilen kommer tillbaka", stycken: ["Efter några år på vägen har en leasingbil ofta fina repor i lacken, stenskott, fläckar i sätena och ibland lukt i kupén. Mycket av det går att åtgärda. Vi mäter lacken innan vi polerar. Går en repa ner till plåten säger vi till direkt, för den behöver då lackeras, vilket vi inte gör. Vill leasingtagaren själv fräscha upp bilen innan den lämnas tillbaka finns [rekond inför leasingåterlämning](/tjanster/rekonditionering/leasingaterlamning)."] },
         { h2: "Repor, fläckar och lukt", stycken: ["En enstaka repa tar vi bort med [repborttagning](/tjanster/polering/repborttagning), och har lacken många fina repor behövs minst en 1-stegspolering. Djupa fläckar i sätena lyfter [kemtvätt av bilklädsel](/tjanster/invandig-rekond/kemtvatt-kladsel) med våtdammsugare, och efteråt behöver tyget torka över natten. Innertaket torkas bara av lätt, så att tyget inte skadas."] },
         { h2: "Så länge stannar bilen hos oss", stycken: ["Det avgör bilens skick. En bilrekond tar upp till 4 timmar, och polering i flera steg tar längre. Ingen behandling tar mer än 72 timmar."] },
-        { h2: "Bilvård för leasingbolag i hela Örebro", stycken: ["Från [Hovsta](/omraden/hovsta) i norr är det runt 20 minuter hit och från [Baronbackarna](/omraden/baronbackarna) drygt tio minuter. Behövs det kan vi också [hämta bilen hos dig](/tjanster/hamtning-och-lamning). Hur hämtningen går till för flera bilar kommer vi överens om. Ska bilarna säljas vidare, läs om [rekond för bilhandlare](/tjanster/foretag/bilhandlare). Kumla och Hallsberg servar vi också, liksom Tybble, Mellringe, Oxhagen och Mosås."] },
+        { h2: "Bilvård för leasingbolag i hela Örebro", stycken: ["Från [Hovsta](/omraden/hovsta) i norr är det runt 20 minuter hit och från [Baronbackarna](/omraden/baronbackarna) drygt tio minuter. Behövs det kan vi också [hämta bilen hos dig](/tjanster/hamtning-och-lamning). Har ni flera bilar kan vi ta upp till tre i samma vända. Ska bilarna säljas vidare, läs om [rekond för bilhandlare](/tjanster/foretag/bilhandlare). Kumla och Hallsberg servar vi också, liksom Tybble, Mellringe, Oxhagen och Mosås."] },
       ],
       varforH2: "Varför välja KOM-fort?",
       hitta: { h2: "Hitta till oss", stycken: ["Lokalen på Lindtorpsvägen 10 ligger i Södra Lindhult, nära trafikplats Adolfsberg vid E20."] },
