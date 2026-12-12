@@ -11,43 +11,51 @@ import { site } from "@/lib/site";
  */
 const STANDARD_DATUM = "2026-10-17";
 const senastAndrad: Record<string, string> = {
+  // Batch 14 (2026-12-12): priserna efter prismötet (handtvätt, flygrost, lackskydd 3 eller 5 år), R1-R20 och presentkortet (R21-R22).
+  "/": "2026-12-12",
+  "/tjanster": "2026-12-12",
+  "/priser": "2026-12-12",
+  "/boka": "2026-12-12",
+  "/presentkort": "2026-12-12",
+  "/tjanster/biltvatt": "2026-12-12",
+  "/tjanster/biltvatt/asfalt-och-flygrost": "2026-12-12",
+  "/tjanster/polering": "2026-12-12",
+  "/tjanster/lackskydd": "2026-12-12",
+  "/tjanster/foretag/firmabilar": "2026-12-12",
+  "/omraden/mellringe": "2026-12-12",
+  "/omraden/ladugardsangen": "2026-12-12",
+  "/omraden/lundby": "2026-12-12",
+  "/omraden/hallsberg": "2026-12-12",
+  "/omraden/rynninge": "2026-12-12",
+  "/guider/keramiskt-lackskydd-vax-eller-lackforsegling": "2026-12-12",
+  "/guider/ordlista": "2026-12-12",
   // Batch 13b (2026-11-27): startsidans title enligt SOP:en (R1).
-  "/": "2026-11-27",
   // Batch 13 (2026-11-21): Kumla och Hallsberg, områdeslistan, hubben och rättelserna R2-R5; lördag 10-16 i texten (R6-R9) och knapparna på företagsundersidorna.
   "/omraden/kumla": "2026-11-21",
-  "/omraden/hallsberg": "2026-11-21",
   "/kontakt": "2026-11-21",
   "/omraden": "2026-11-21",
   "/omraden/mosas": "2026-11-21",
   "/tjanster/hamtning-och-lamning": "2026-11-21",
-  "/priser": "2026-11-21",
   "/om-oss": "2026-11-21",
   "/vanliga-fragor": "2026-11-21",
   "/tjanster/foretag": "2026-11-21",
-  "/tjanster/foretag/firmabilar": "2026-11-21",
   "/tjanster/foretag/bilhandlare": "2026-11-21",
   "/tjanster/foretag/leasingbolag": "2026-11-21",
   // Batch 12d (2026-11-18): öppettider mån-fre 08-18 och lör 09-16 (R1-R4), 6 månaders lackförsegling (R5-R57) och helrekond upp till 4 timmar (R58-R91). /boka får datumet via prislistans namn (R16).
-  "/tjanster": "2026-11-18",
   "/tjanster/rekonditionering": "2026-11-18",
-  "/tjanster/lackskydd": "2026-11-18",
   "/tjanster/rekonditionering/infor-bilforsaljning": "2026-11-18",
   "/tjanster/rekonditionering/leasingaterlamning": "2026-11-18",
   "/guider": "2026-11-18",
   "/guider/hur-ofta-ska-man-rekonda-bilen": "2026-11-18",
-  "/guider/keramiskt-lackskydd-vax-eller-lackforsegling": "2026-11-18",
-  "/guider/ordlista": "2026-11-18",
   "/omraden/almby": "2026-11-18",
   "/omraden/baronbackarna": "2026-11-18",
   "/omraden/bjorkhaga": "2026-11-18",
   "/omraden/hjarsta": "2026-11-18",
   "/omraden/hovsta": "2026-11-18",
   "/omraden/lillan": "2026-11-18",
-  "/omraden/lundby": "2026-11-18",
   "/omraden/marieberg": "2026-11-18",
   "/omraden/markbacken": "2026-11-18",
   "/omraden/ormesta": "2026-11-18",
-  "/omraden/rynninge": "2026-11-18",
   "/omraden/sorby": "2026-11-18",
   "/omraden/tybble": "2026-11-18",
   "/omraden/varberga": "2026-11-18",
@@ -55,12 +63,10 @@ const senastAndrad: Record<string, string> = {
   "/guider/hur-lang-tid-tar-en-rekond": "2026-11-18",
   "/omraden/adolfsberg": "2026-11-18",
   "/omraden/brickebacken": "2026-11-18",
-  "/boka": "2026-11-18",
   // Batch 12b (2026-11-08): företagsformuläret på Bilvård för företag, integritetspolicyn och R7-R9 på guiderna.
   // Batch 12c (2026-11-08): omdömen via Reco i integritetspolicyn, samma byggdatum.
   "/integritetspolicy": "2026-11-08",
   // Batch 12 (2026-11-05): hubben /guider och fyra guider, rättelserna R1-R5 och öppettiderna i R6-R9.
-  "/tjanster/polering": "2026-11-05",
   "/tjanster/polering/repborttagning": "2026-11-05",
   // Batch 11 (2026-11-03): fem nya stadsdelar, områdeslistan, hubben och rättelserna R2-R11.
   "/omraden/vasthaga": "2026-11-03",
@@ -69,13 +75,9 @@ const senastAndrad: Record<string, string> = {
   "/tjanster/biltvatt/motortvatt": "2026-11-03",
   "/tjanster/polering/stralkastarpolering": "2026-11-03",
   "/tjanster/lackskydd/glasforsegling": "2026-11-03",
-  "/tjanster/biltvatt/asfalt-och-flygrost": "2026-11-03",
   // Batch 10 (2026-11-01): fem nya stadsdelar, områdeslistan, hubben och rättelserna R2-R10.
-  "/omraden/ladugardsangen": "2026-11-01",
-  "/omraden/mellringe": "2026-11-01",
   "/omraden/oxhagen": "2026-11-01",
   "/tjanster/invandig-rekond/kemtvatt-kladsel": "2026-11-01",
-  "/tjanster/biltvatt": "2026-11-01",
   // Batch 09 (2026-11-01): fyra företagssidor, För företag på /tjanster, kontaktformuläret och R2-R7.
   // Batch 08 (2026-10-24): fem nya stadsdelar, områdeslistan, hubben och rättelserna R2-R10.
   // Batch 07 (2026-10-17): menyn och footern ändrades på alla sidor, så övriga har det datumet.

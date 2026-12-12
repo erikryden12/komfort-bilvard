@@ -38,7 +38,7 @@ export const tjansterSida = {
     {
       h2: "Lackskydd",
       stycken: [
-        "Keramiskt [lackskydd](/tjanster/lackskydd) är vår mest avancerade skyddsbehandling. Det binder kemiskt till lacken, stöter bort vatten, smuts och kemikalier och skyddar mot UV-strålning och oxidering. Lackskyddet läggs på efter en polering, och du väljer mellan 2, 3 och 5 års skydd.",
+        "Keramiskt [lackskydd](/tjanster/lackskydd) är vår mest avancerade skyddsbehandling. Det binder kemiskt till lacken, stöter bort vatten, smuts och kemikalier och skyddar mot UV-strålning och oxidering. Lackskyddet läggs på efter en polering, och du väljer 3 eller 5 års skydd.",
       ],
     },
     {
@@ -69,7 +69,7 @@ export const tjansterSida = {
       { namn: "Glasförsegling", href: "/tjanster/lackskydd/glasforsegling", etikett: "Tillägg till helrekond", text: "Keramiskt skydd för vindrutan och sidorutorna i 2 år. Bakrutan är ett tillägg, och glasförseglingen går också att boka för sig.", prisPrefix: "Tillägg", pris: helrekondTillagg("glasforsegling") },
       { namn: "Motortvätt", href: "/tjanster/biltvatt/motortvatt", etikett: "Tillägg till handtvätt och helrekond", text: "Motorrummet blir rent från olja, damm och vägsalt. Medlet vi använder skyddar elektronik och kablar under tvätten.", prisPrefix: "Tillägg", pris: kr(sidPriser["biltvatt/motortvatt"].fran) },
       { namn: "Asfalts- och flygrostborttagning", href: "/tjanster/biltvatt/asfalt-och-flygrost", etikett: "Tillägg till handtvätt", text: "Kallavfettning löser upp asfaltsstänk och tjära, och flygrostborttagaren tar bort de rostfärgade prickarna i lacken. Båda ingår i helrekonden.", prisPrefix: "Tillägg", pris: kr(sidPriser["biltvatt/asfalt-och-flygrost"].fran) },
-      { namn: "Keramiskt lackskydd", href: "/tjanster/lackskydd", etikett: "Tillägg till polering", text: "Läggs på efter en polering och skyddar lacken i 2, 3 eller 5 år. Skiktet stöter bort vatten och smuts och gör bilen enklare att hålla ren.", prisPrefix: "Tillägg fr", pris: kr(sidPriser["lackskydd"].fran) },
+      { namn: "Keramiskt lackskydd", href: "/tjanster/lackskydd", etikett: "Tillägg till polering", text: "Läggs på efter en polering och skyddar lacken i 3 eller 5 år. Skiktet stöter bort vatten och smuts och gör bilen enklare att hålla ren.", prisPrefix: "Tillägg fr", pris: kr(sidPriser["lackskydd"].fran) },
     ] satisfies Tjanstkort[],
   },
   // Batch 09, R1: korten utan pris och etikett, bara namnet är länk.

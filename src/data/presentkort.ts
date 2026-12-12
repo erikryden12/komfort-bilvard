@@ -37,6 +37,12 @@ export const presentkortsida = {
         "Bilvård är en present som de flesta bilägare har nytta av. Den passar den som just har köpt bil, den som inte hinner ta hand om bilen själv eller den som redan har allt. Ett presentkort fungerar som födelsedagspresent, julklapp eller tack till en kollega, en kund eller en vän. Många skjuter upp bilvården, fast bilen behöver den efter vintern eller inför en lång resa. Med ett presentkort blir det av.",
       ],
     },
+    {
+      h2: "Presentkort på bilvård som julklapp",
+      stycken: [
+        "Letar du efter en julklapp till någon med bil är ett presentkort på bilvård ett enkelt val. Efter jul väntar ofta månader med salt, grus och slask, och när vintern är över är det ett bra tillfälle att ge bilen en ordentlig rekond. Presentkortet gäller i ett år, så mottagaren kan boka när det passar. Beställ i god tid före jul, så hinner vi skicka betallänken och presentkortet.",
+      ],
+    },
   ] satisfies Sektion[],
   hitta: {
     h2: "Hitta till oss",
@@ -52,6 +58,7 @@ export const presentkortsida = {
       { q: "Vilka tjänster gäller presentkortet på?", a: "Alla våra tjänster, från en enkel biltvätt till en bilrekond eller en polering." },
       { q: "Kan jag välja ett eget belopp?", a: "Ja. Välj ett av de färdiga beloppen eller skriv ett eget i fältet för eget belopp." },
       { q: "Kan jag skriva en hälsning till mottagaren?", a: "Ja, i formuläret finns ett fält för en hälsning till mottagaren." },
+      { q: "Hur länge gäller presentkortet?", a: "I ett år. Beloppet kan användas vid flera besök tills det är slut." },
     ] satisfies Fraga[],
   },
 };

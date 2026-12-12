@@ -31,7 +31,7 @@ export type Tjanstpris = {
 
 const TVATT_TILLAGG: Tillagg[] = [
   { id: "asfalt", label: "Asfalts- och saltborttagning", pris: 99 },
-  { id: "flygrost", label: "Flygrostborttagning", pris: 99 },
+  { id: "flygrost", label: "Flygrostborttagning", pris: 149 },
   { id: "motortvatt", label: "Motortvätt", pris: 399 },
 ];
 
@@ -42,7 +42,6 @@ const KEMTVATT_TILLAGG: Tillagg = { id: "kemtvatt-4-saten", label: "Kemtvätt av
 export const KEMTVATT_PER_SATE = { label: "Kemtvätt per säte", pris: 250 };
 
 const LACKSKYDD_TILLAGG: Tillagg[] = [
-  { id: "lackskydd-2", label: "Lackskydd 2 år", pris: 1995, grupp: "lackskydd" },
   { id: "lackskydd-3", label: "Lackskydd 3 år", pris: 2995, grupp: "lackskydd" },
   { id: "lackskydd-5", label: "Lackskydd 5 år", pris: 3795, grupp: "lackskydd" },
 ];
@@ -51,7 +50,7 @@ export const tjanstpriser: Tjanstpris[] = [
   {
     id: "handtvatt-in-ut",
     namn: "Handtvätt in- och utvändigt",
-    val: { etikett: "Bilstorlek", rader: [{ id: "vanlig", label: "Vanlig bil", pris: 599 }, { id: "pickup", label: "Pickup/van", pris: 699 }] },
+    val: { etikett: "Bilstorlek", rader: [{ id: "vanlig", label: "Vanlig bil", pris: 499 }, { id: "pickup", label: "Pickup/van", pris: 649 }] },
     tillagg: TVATT_TILLAGG,
     bokningsbar: true,
   },

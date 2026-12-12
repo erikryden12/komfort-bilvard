@@ -202,7 +202,7 @@ export const tjanster: Tjanst[] = [
       ],
       ingarH2: "Vad ingår i en polering?",
       prisH2: "Pris och tillägg",
-      prisText: "Priset beror på hur många steg lacken behöver och på bilens storlek. Som tillägg kan du välja lackskydd med 2, 3 eller 5 års skydd. Alla priser står i prislistan, och på [bokningssidan](/boka) räknar du fram ett uppskattat pris för din bil.",
+      prisText: "Priset beror på hur många steg lacken behöver och på bilens storlek. Som tillägg kan du välja lackskydd med 3 eller 5 års skydd. Alla priser står i prislistan, och på [bokningssidan](/boka) räknar du fram ett uppskattat pris för din bil.",
       sektioner: [
         {
           h2: "Så går en polering till",
@@ -243,15 +243,15 @@ export const tjanster: Tjanst[] = [
     slug: "lackskydd",
     num: "03",
     title: "Lackskydd",
-    shortDesc: "Lackskydd som läggs på efter polering. Välj 2, 3 eller 5 års skydd.",
-    metaDesc: "Keramiskt lackskydd i Örebro som läggs på efter polering. Välj 2, 3 eller 5 års skydd mot vatten, smuts och UV-strålning. Ring 076-035 38 08.",
+    shortDesc: "Lackskydd som läggs på efter polering. Välj 3 eller 5 års skydd.",
+    metaDesc: "Keramiskt lackskydd i Örebro som läggs på efter polering. Välj 3 eller 5 års skydd mot vatten, smuts och UV-strålning. Ring 076-035 38 08.",
     hero: "Lackskydd Örebro",
-    intro: "Vårt lackskydd är keramiskt och läggs på lacken efter en polering. Det stöter bort vatten, smuts och kemikalier, skyddar mot UV-strålning och oxidering och gör bilen betydligt enklare att hålla ren. Du väljer mellan 2, 3 och 5 års skydd.",
+    intro: "Vårt lackskydd är keramiskt och läggs på lacken efter en polering. Det stöter bort vatten, smuts och kemikalier, skyddar mot UV-strålning och oxidering och gör bilen betydligt enklare att hålla ren. Du väljer 3 eller 5 års skydd.",
     included: [
       { heading: "Avfettning efter poleringen", text: "Lackskyddet läggs på efter poleringen, när lacken avfettats noggrant. En ren och slät yta behövs för att skyddet ska fästa." },
       { heading: "Skiktet läggs på för hand", text: "Vi lägger på lackskyddet för hand, med professionella produkter av hög kvalitet." },
       { heading: "Härdning", text: "Skiktet härdar i 12 timmar i vår lokal innan bilen får åka och fortsätter sedan att härda i minst en vecka." },
-      { heading: "2, 3 eller 5 års skydd", text: "Du väljer själv hur länge skyddet ska hålla, utifrån hur länge du planerar att ha bilen och hur den används." },
+      { heading: "3 eller 5 års skydd", text: "Du väljer själv hur länge skyddet ska hålla, utifrån hur länge du planerar att ha bilen och hur den används." },
     ],
     why: [
       "Noggrann avfettning före behandlingen",
@@ -261,21 +261,21 @@ export const tjanster: Tjanst[] = [
     ],
     faq: [
       { q: "Kan jag köpa lackskydd utan polering?", a: "Nej, lackskydd är ett tillägg till polering, eftersom skyddet bara fäster bra på en ren och slät yta. Det kompletta paketet innehåller både lackkorrigering och 3 års lackskydd." },
-      { q: "Hur länge håller lackskyddet?", a: "Du väljer 2, 3 eller 5 år. Med rätt skötsel skyddar det lacken under hela den tiden." },
+      { q: "Hur länge håller lackskyddet?", a: "Du väljer 3 eller 5 år. Med rätt skötsel skyddar det lacken under hela den tiden." },
       { q: "Kan man lägga lackskydd på en ny bil?", a: "Ja, gärna direkt, innan lacken hunnit samla på sig repor och smuts. Lackskyddet läggs på efter en polering, även på en ny bil." },
       { q: "Hur sköter jag bilen efter behandlingen?", a: "Vänta minst en vecka med första tvätten, gärna längre, eftersom skiktet härdar hela den tiden. Sedan räcker en skonsam handtvätt med pH-neutrala medel, och smuts släpper lättare än förut. Avfetta bilen mer sällan, till exempel varannan månad i stället för varje." },
     ],
     pricing: {
       fromPrice: fran("lackskydd"),
       unit: "kr",
-      note: "Tillägg till polering. Välj 2, 3 eller 5 års skydd.",
+      note: "Tillägg till polering. Välj 3 eller 5 års skydd.",
       prefix: "Tillägg fr",
     },
     sida: {
       title: "Lackskydd Örebro | Keramiskt lackskydd i Örebro",
       h1: "Lackskydd Örebro",
       intro: [
-        "Vårt lackskydd är keramiskt och läggs på lacken efter en [polering](/tjanster/polering). Det stöter bort vatten, smuts och kemikalier, skyddar mot UV-strålning och oxidering och gör bilen betydligt enklare att hålla ren. Du väljer mellan 2, 3 och 5 års skydd.",
+        "Vårt lackskydd är keramiskt och läggs på lacken efter en [polering](/tjanster/polering). Det stöter bort vatten, smuts och kemikalier, skyddar mot UV-strålning och oxidering och gör bilen betydligt enklare att hålla ren. Du väljer 3 eller 5 års skydd.",
         "Lackskydd säljs som tillägg till polering, eftersom skyddet aldrig blir bättre än ytan under. Det ingår också i vårt kompletta paket med lackkorrigering och 3 års lackskydd. Rutorna får inget lackskydd, där använder vi [glasförsegling](/tjanster/lackskydd/glasforsegling) i stället. Läs mer om [vår bilvård i Örebro](/).",
       ],
       ingarH2: "Vad ingår i ett lackskydd?",
@@ -285,7 +285,7 @@ export const tjanster: Tjanst[] = [
         {
           h2: "Lackskydd eller vax?",
           stycken: [
-            "Vax sitter på ytan och tvättas bort efter några månader. Ett lackskydd håller i 2, 3 eller 5 år, beroende på vad du väljer. Ett keramiskt lackskydd binder dessutom kemiskt till lacken och ger ett hårdare och mer reptåligt skikt än vax. Väljer du inget lackskydd avslutar vi poleringen med vax, så lackskyddet är för dig som vill att lacken ska hålla sig fin längre. Vill du jämföra med lackförseglingen i helrekonden finns guiden [keramiskt lackskydd, vax eller lackförsegling](/guider/keramiskt-lackskydd-vax-eller-lackforsegling).",
+            "Vax sitter på ytan och tvättas bort efter några månader. Ett lackskydd håller i 3 eller 5 år, beroende på vad du väljer. Ett keramiskt lackskydd binder dessutom kemiskt till lacken och ger ett hårdare och mer reptåligt skikt än vax. Väljer du inget lackskydd avslutar vi poleringen med vax, så lackskyddet är för dig som vill att lacken ska hålla sig fin längre. Vill du jämföra med lackförseglingen i helrekonden finns guiden [keramiskt lackskydd, vax eller lackförsegling](/guider/keramiskt-lackskydd-vax-eller-lackforsegling).",
           ],
         },
         {
