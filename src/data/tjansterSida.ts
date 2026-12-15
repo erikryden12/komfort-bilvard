@@ -50,13 +50,16 @@ export const tjansterSida = {
   ] satisfies Sektion[],
   flerTjanster: {
     h2: "Fler tjänster",
-    stycken: ["Utöver de fem tjänsterna ovan gör vi rekond inför försäljning och leasingåterlämning, tar bort enstaka repor, polerar strålkastare och har ett komplett paket för lacken. Via namnet på kortet kommer du till sidan om tjänsten."],
+    stycken: ["Utöver de fem tjänsterna ovan gör vi rekond inför försäljning och leasingåterlämning, tar bort enstaka repor, polerar strålkastare och har ett komplett paket för lacken. Vi byter också däck och har ett däckhotell för hjulen. Via namnet på kortet kommer du till sidan om tjänsten."],
     kort: [
       { namn: "Rekond inför bilförsäljning", href: "/tjanster/rekonditionering/infor-bilforsaljning", text: "Helrekond innan bilen ska säljas. Ren lack och en fräsch kupé syns direkt vid visningen och kan höja andrahandsvärdet.", prisPrefix: "Fr", pris: kr(sidPriser["rekonditionering/infor-bilforsaljning"].fran) },
       { namn: "Rekond inför leasingåterlämning", href: "/tjanster/rekonditionering/leasingaterlamning", text: "Helrekond innan leasingbilen ska tillbaka. Repor, fläckar och lukt kan du åtgärda med tillägg innan leasingbolaget går igenom bilen.", prisPrefix: "Fr", pris: kr(sidPriser["rekonditionering/leasingaterlamning"].fran) },
       { namn: "Repborttagning", href: "/tjanster/polering/repborttagning", text: "En enstaka repa i klarlacket tar vi bort på just det stället, utan att hela bilen poleras. Priset sätts efter repans storlek." },
       { namn: "Strålkastarpolering", href: "/tjanster/polering/stralkastarpolering", text: "Gula och matta strålkastare våtslipar vi, polerar och avslutar med ett UV-skydd. Båda strålkastarna ingår i priset.", prisPrefix: "Pris", pris: kr(sidPriser["polering/stralkastarpolering"].fran) },
       { namn: "Komplett paket", href: "/tjanster/lackskydd", text: "Lackkorrigering och keramiskt lackskydd som håller i 3 år, samlat i ett paket när lacken både ska bli fin och skyddas länge.", prisPrefix: "Fr", pris: kr(getTjanstpris("komplett")!.pris!) },
+      // Batch 14c
+      { namn: "Däckbyte", href: "/tjanster/dackbyte", text: "Byte mellan sommar- och vinterhjul hela året, och fälgtvätt som tillägg.", prisPrefix: "Pris", pris: kr(sidPriser["dackbyte"].fran) },
+      { namn: "Däckhotell", href: "/tjanster/dackhotell", text: "Skifte, avspolning och förvaring av din andra hjulsats, med ett pris per säsong.", prisPrefix: "Pris", pris: kr(sidPriser["dackhotell"].fran), prisSuffix: "per säsong" },
     ] satisfies Tjanstkort[],
   },
   tillaggstjanster: {
@@ -75,12 +78,15 @@ export const tjansterSida = {
   // Batch 09, R1: korten utan pris och etikett, bara namnet är länk.
   foretag: {
     h2: "För företag",
-    stycken: ["Har företaget en eller flera bilar som behöver skötas tar vi hand om dem. Företaget betalar mot faktura, och för flera bilar eller återkommande jobb gör vi ett avtal. Paketpris finns. På sidorna nedan ser du hur det går till för firmabilar, bilhandlare och leasingbolag."],
+    stycken: ["Har företaget en eller flera bilar som behöver skötas tar vi hand om dem. Företaget betalar mot faktura, och för flera bilar eller återkommande jobb gör vi ett avtal. Paketpris finns. På sidorna nedan ser du hur det går till för firmabilar, bilhandlare, leasingbolag, taxi och biluthyrning."],
     kort: [
       { namn: "Bilvård för företag", href: "/tjanster/foretag", text: "Så går det till när företagets bilar behöver tvätt, rekond eller polering, och vad som gäller för faktura och avtal." },
       { namn: "Firmabilar och företagsavtal", href: "/tjanster/foretag/firmabilar", text: "Handtvätt, invändig rekond och helrekond för företagets bilar, med ett avtal om vad de ska få och hur ofta." },
       { namn: "Rekond för bilhandlare", href: "/tjanster/foretag/bilhandlare", text: "Helrekond, polering, repborttagning och strålkastarpolering när begagnade bilar ska bli klara för försäljning." },
       { namn: "Bilvård för leasingbolag", href: "/tjanster/foretag/leasingbolag", text: "Rekond av leasingbilar som kommer tillbaka efter avtalstiden, med tillägg för repor, stenskott och fläckar i klädseln." },
+      // Batch 14c
+      { namn: "Bilvård för taxi", href: "/tjanster/foretag/taxi", text: "Handtvätt, invändig rekond och helrekond av taxibilar, för taxiföretag och för förare som äger sin bil själva." },
+      { namn: "Bilvård för biluthyrning", href: "/tjanster/foretag/biluthyrning", text: "Tvätt och rekond av hyrbilar mellan uthyrningarna, så att nästa kund får en ren bil." },
     ] satisfies Tjanstkort[],
   },
   hamtning: {

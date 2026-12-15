@@ -194,6 +194,21 @@ export const tjanstpriser: Tjanstpris[] = [
     tillagg: [{ id: "bakruta", label: "Även bakrutan", pris: 200 }],
     bokningsbar: true,
   },
+  // Batch 14c: däckskifte och däckhotell (Goran 2026-11-17 och via Oscar 2026-11-21). Samma pris för alla bilar, ingen hämtning.
+  {
+    id: "dackskifte",
+    namn: "Däckskifte",
+    pris: 399,
+    tillagg: [{ id: "falgtvatt", label: "Fälgarna spolas av och rengörs", pris: 300 }],
+    bokningsbar: true,
+  },
+  {
+    id: "dackhotell",
+    namn: "Däckhotell, en säsong",
+    pris: 995,
+    tillagg: [],
+    bokningsbar: true,
+  },
 ];
 
 export function getTjanstpris(id: string): Tjanstpris | undefined {
@@ -429,6 +444,8 @@ export const sidPriser: Record<string, { fran: number; grupper: Prisgrupp[]; fot
         ],
       },
     ],
+    // Batch 14c: Säljklar har samma pris för alla bilar, så standardfotnoten gäller inte hela listan.
+    fotnot: "* Säljklar har ett fast pris. Helrekondens pris beror på bilens storlek och skick.",
   },
   "rekonditionering/leasingaterlamning": {
     fran: franPris(p("helrekond")),
@@ -460,6 +477,24 @@ export const sidPriser: Record<string, { fran: number; grupper: Prisgrupp[]; fot
     ],
     fotnot: null,
   },
+  // Batch 14c. Däckpriserna beror inte på bilens storlek, därför ingen standardfotnot.
+  dackbyte: {
+    fran: p("dackskifte").pris!,
+    grupper: [
+      { rader: [{ label: p("dackskifte").namn, pris: `${kr(p("dackskifte").pris!)} kr` }] },
+      { rubrik: "Tillägg", rader: tillaggRader(p("dackskifte")) },
+      { rubrik: p("dackhotell").namn, rader: [{ label: "Däckskifte, avspolning av fälgarna och förvaring", pris: `${kr(p("dackhotell").pris!)} kr` }] },
+    ],
+    fotnot: null,
+  },
+  dackhotell: {
+    fran: p("dackhotell").pris!,
+    grupper: [
+      { rader: [{ label: p("dackhotell").namn, pris: `${kr(p("dackhotell").pris!)} kr` }] },
+      { rubrik: "Utan förvaring", rader: [{ label: p("dackskifte").namn, pris: `${kr(p("dackskifte").pris!)} kr` }] },
+    ],
+    fotnot: "* I däckhotellet ingår däckskiftet, avspolning av fälgarna och förvaring av hjulen under säsongen.",
+  },
 };
 
 /* ---------- prissidan /priser (batch 07, grundfix 7) ---------- */
@@ -481,7 +516,12 @@ const sp = (nyckel: string) => sidPriser[nyckel];
 export const prissidan: Prisavsnitt[] = [
   { id: "biltvatt", grupper: sp("biltvatt").grupper },
   // Utan den sista gruppen (det kompletta paketet). Batch 14b: Säljklar-gruppen från Rekond inför bilförsäljning sist.
-  { id: "rekond", grupper: [...sp("rekonditionering").grupper.slice(0, -1), sp("rekonditionering/infor-bilforsaljning").grupper[0]] },
+  {
+    id: "rekond",
+    grupper: [...sp("rekonditionering").grupper.slice(0, -1), sp("rekonditionering/infor-bilforsaljning").grupper[0]],
+    // Batch 14c
+    fotnot: "* Helrekondens pris beror på bilens storlek och skick. Säljklar har ett fast pris.",
+  },
   { id: "invandig-rekond", grupper: sp("invandig-rekond").grupper },
   { id: "kemtvatt", grupper: sp("invandig-rekond/kemtvatt-kladsel").grupper, fotnot: sp("invandig-rekond/kemtvatt-kladsel").fotnot },
   // Bara steg och pickup/van, utan gruppen Tillägg.
@@ -493,6 +533,8 @@ export const prissidan: Prisavsnitt[] = [
   { id: "glasforsegling", grupper: sp("lackskydd/glasforsegling").grupper, fotnot: null },
   { id: "stralkastarpolering", grupper: sp("polering/stralkastarpolering").grupper, fotnot: null },
   { id: "repor", grupper: sp("polering/repborttagning").grupper, fotnot: sp("polering/repborttagning").fotnot },
+  // Batch 14c
+  { id: "dack", grupper: sp("dackbyte").grupper, fotnot: null },
   { id: "hamtning", grupper: sp("hamtning-och-lamning").grupper, fotnot: sp("hamtning-och-lamning").fotnot },
   { id: "presentkort", grupper: [], fotnot: null },
 ];

@@ -11,8 +11,8 @@ const valj =
   "bg-surface-1 border border-white/10 text-white/80 px-5 py-4 text-sm focus:outline-none focus:border-gold transition-colors w-full";
 const etikett = "block text-gold/70 text-[11px] tracking-[0.3em] uppercase font-mono mb-2";
 
-/** Hämtning erbjuds inte för en snabb tvätt, motortvätt utan tvätt eller strålkastarpolering (Goran 2026-10-16, batch 14b). Säljklar visar rutan som de andra rekonderna. */
-const UTAN_HAMTNING = new Set(["handtvatt-in-ut", "utvandig-handtvatt", "invandig-tvatt", "motortvatt-utan-tvatt", "stralkastarpolering"]);
+/** Hämtning erbjuds inte för en snabb tvätt, motortvätt utan tvätt eller strålkastarpolering (Goran 2026-10-16, batch 14b). Däckskifte och däckhotell: hämtning är inte bekräftad (batch 14c). Säljklar visar rutan som de andra rekonderna. */
+const UTAN_HAMTNING = new Set(["handtvatt-in-ut", "utvandig-handtvatt", "invandig-tvatt", "motortvatt-utan-tvatt", "stralkastarpolering", "dackskifte", "dackhotell"]);
 
 /**
  * Skickar formuläret via useActionState utan <form action>. React 19 nollställer

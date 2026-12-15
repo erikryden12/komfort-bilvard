@@ -11,20 +11,25 @@ import { site } from "@/lib/site";
  */
 const STANDARD_DATUM = "2026-10-17";
 const senastAndrad: Record<string, string> = {
+  // Batch 14c (2026-12-15): Däckbyte, Däckhotell, Bilvård för taxi och Bilvård för biluthyrning, däcken på /priser och /boka, Säljklar-fotnoten och R1-R6.
+  "/tjanster/dackbyte": "2026-12-15",
+  "/tjanster/dackhotell": "2026-12-15",
+  "/tjanster/foretag/taxi": "2026-12-15",
+  "/tjanster/foretag/biluthyrning": "2026-12-15",
+  "/tjanster": "2026-12-15",
+  "/tjanster/foretag": "2026-12-15",
+  "/priser": "2026-12-15",
+  "/boka": "2026-12-15",
+  "/tjanster/rekonditionering/infor-bilforsaljning": "2026-12-15",
   // Batch 14b (2026-12-12): motortvätt utan tvätt, Säljklar, gratis hämtning, milen tur och retur och företagens hämtning (R1-R29).
   "/tjanster/biltvatt/motortvatt": "2026-12-12",
   "/tjanster/biltvatt": "2026-12-12",
-  "/priser": "2026-12-12",
-  "/tjanster": "2026-12-12",
-  "/boka": "2026-12-12",
   "/omraden/hovsta": "2026-12-12",
   "/omraden/hjarsta": "2026-12-12",
   "/omraden/lundby": "2026-12-12",
   "/tjanster/hamtning-och-lamning": "2026-12-12",
-  "/tjanster/foretag": "2026-12-12",
   "/tjanster/foretag/bilhandlare": "2026-12-12",
   "/tjanster/foretag/leasingbolag": "2026-12-12",
-  "/tjanster/rekonditionering/infor-bilforsaljning": "2026-12-12",
   "/omraden/hallsberg": "2026-12-12",
   // Batch 14 (2026-12-12): priserna efter prismötet (handtvätt, flygrost, lackskydd 3 eller 5 år), R1-R20 och presentkortet (R21-R22).
   "/": "2026-12-12",
