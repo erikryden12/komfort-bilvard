@@ -1,62 +1,101 @@
-import type { Metadata } from "next";
 import { tjanster } from "@/data/tjanster";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { ServiceCard } from "@/components/marketing/ServiceCard";
+import { JsonLd, faqSchema } from "@/components/marketing/JsonLd";
+import { Brodsmulor } from "@/components/marketing/Brodsmulor";
+import { Etikett } from "@/components/marketing/Etikett";
+import { Stycke } from "@/components/marketing/Stycke";
+import { BlockRutnat, MarkeratBlock, TextBlock, HittaSektion, FaqSektion, KnappSektion } from "@/components/marketing/Sidblock";
+import { tjansterSida } from "@/data/tjansterSida";
+import { Kortavsnitt } from "@/components/marketing/Tjanstkort";
+import { sidMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Våra Tjänster – KOM-FORT Bilvård AB i Örebro",
-  description: "Rekonditionering, polering, keramiskt lackskydd, biltvätt och invändig rekond i Örebro. Professionell bilvård av KOM-FORT Bilvård AB. Ring 076-194 35 19.",
-};
+export const metadata = sidMetadata({
+  title: tjansterSida.title,
+  description: tjansterSida.meta,
+  path: "/tjanster",
+});
+
+const smulor = [
+  { namn: "Startsida", href: "/" },
+  { namn: "Tjänster", href: "/tjanster" },
+];
 
 export default function TjansterPage() {
+  const t = tjansterSida;
   return (
     <main className="min-h-screen overflow-x-hidden">
+      <JsonLd data={faqSchema(t.faq.fragor)} />
+
+      {/* Hero + tjänstekorten med priser */}
       <section className="pt-40 pb-20 px-8 bg-surface-1">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
-            <p className="text-gold text-xs tracking-[0.4em] uppercase mb-4 font-mono">— Vad vi erbjuder</p>
-            <h1 className="text-6xl md:text-8xl font-black tracking-tighter mb-6">VÅRA TJÄNSTER</h1>
-            <p className="text-white/50 text-lg max-w-xl leading-relaxed mb-16">
-              Professionell bilvård i Örebro. Vi erbjuder allt från en enkel handtvätt till komplett rekonditionering och keramiskt lackskydd.
-            </p>
+            <Brodsmulor items={smulor} />
+            <Etikett className="mb-5">Vad vi erbjuder</Etikett>
+            <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-none mb-6">{t.h1}</h1>
+            <Stycke text={t.intro} className="text-white/50 text-lg max-w-2xl leading-relaxed font-light mb-16" />
           </FadeIn>
 
           {/* Rad 1: 3 kort */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-            {tjanster.slice(0, 3).map((t, i) => (
-              <FadeIn key={t.slug} delay={i * 0.07}>
-                <ServiceCard s={t} />
+            {tjanster.slice(0, 3).map((s, i) => (
+              <FadeIn key={s.slug} delay={i * 0.07}>
+                <ServiceCard s={s} />
               </FadeIn>
             ))}
           </div>
           {/* Rad 2: 2 centrerade kort */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:w-2/3 md:mx-auto">
-            {tjanster.slice(3).map((t, i) => (
-              <FadeIn key={t.slug} delay={(i + 3) * 0.07}>
-                <ServiceCard s={t} />
+            {tjanster.slice(3).map((s, i) => (
+              <FadeIn key={s.slug} delay={(i + 3) * 0.07}>
+                <ServiceCard s={s} />
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Tjänsterna i text */}
       <section className="py-24 px-8 bg-surface-2 border-t border-gold/10">
-        <FadeIn>
-          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-black tracking-tighter mb-2">Vet du inte vad du behöver?</h2>
-              <p className="text-white/50">Ring oss så hjälper vi dig välja rätt tjänst för din bil.</p>
-            </div>
-            <a
-              href="tel:0761943519"
-              className="grain relative overflow-hidden shrink-0 bg-gold text-black px-8 py-3 font-bold tracking-widest uppercase text-sm rounded-lg transition-all after:absolute after:inset-0 after:bg-white/20 after:translate-x-[-100%] hover:after:translate-x-0 after:transition-transform after:duration-300"
-            >
-              Ring – 076-194 35 19
-            </a>
-          </div>
-        </FadeIn>
+        <div className="max-w-6xl mx-auto">
+          <BlockRutnat sektioner={t.tjanster} bg="bg-surface-2" />
+        </div>
       </section>
+
+      {/* Fler tjänster och tilläggstjänster (batch 05b) */}
+      <Kortavsnitt sektion={t.flerTjanster} kort={t.flerTjanster.kort} />
+      <Kortavsnitt sektion={t.tillaggstjanster} kort={t.tillaggstjanster.kort} />
+      <Kortavsnitt sektion={t.foretag} kort={t.foretag.kort} />
+
+      {/* Hämtning + presentkort */}
+      <section className="py-24 px-8 bg-surface-1 border-t border-gold/10">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+          <MarkeratBlock sektion={t.hamtning} />
+          <FadeIn delay={0.1}>
+            <div className="p-2 md:p-6">
+              <TextBlock sektion={t.presentkort} />
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Så väljer du rätt tjänst */}
+      <section className="py-24 px-8 bg-surface-2 border-t border-gold/10">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="max-w-3xl">
+              <TextBlock sektion={t.valj} rubrikClass="text-3xl md:text-4xl font-black tracking-tighter mb-6" />
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      <HittaSektion sektion={t.hitta} bg="bg-surface-1" />
+
+      <FaqSektion h2={t.faq.h2} fragor={t.faq.fragor} bg="bg-surface-2" />
+
+      <KnappSektion bg="bg-surface-1" />
     </main>
   );
 }

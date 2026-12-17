@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PixelImage } from "@/components/ui/PixelImage";
+import { Stycke } from "@/components/marketing/Stycke";
 
 const slides = [
   { src: "/bilder/1.png", alt: "Bilvård Örebro" },
@@ -42,7 +43,7 @@ function HeroLine({ text, delay }: { text: string; delay: number }) {
     <svg
       ref={svgRef}
       height="1em"
-      style={{ fontSize: "clamp(62px, 13.2vw, 142px)", overflow: "visible", display: "block" }}
+      style={{ fontSize: "clamp(60px, 11vw, 128px)", overflow: "visible", display: "block" }}
       viewBox={`0 ${BOX_TOP} 640 ${BOX_HEIGHT}`}
       preserveAspectRatio="xMinYMid meet"
       aria-hidden="true"
@@ -64,20 +65,29 @@ function HeroLine({ text, delay }: { text: string; delay: number }) {
   );
 }
 
+/** Dekorativ, animerad rubrik i tre rader. Sidans riktiga H1 står som text under den. */
 function AnimatedHeroText() {
   return (
     <div
-      className="mb-5 text-left"
-      aria-label="Din bilvård i Örebro."
+      className="mb-4 text-left"
+      aria-hidden="true"
       style={{ display: "flex", flexDirection: "column", gap: "0.02em" }}
     >
-      <HeroLine text="Din bilvård" delay={0} />
-      <HeroLine text="i Örebro." delay={0.65} />
+      <HeroLine text="Ge din bil" delay={0} />
+      <HeroLine text="nykänslan" delay={0.65} />
+      <HeroLine text="tillbaka." delay={1.3} />
     </div>
   );
 }
 
-export default function Hero() {
+type Props = {
+  /** Sidans H1, synlig text. */
+  rubrik: string;
+  /** Introstycken, ordagrant från sidpaketet. */
+  intro: string[];
+};
+
+export default function Hero({ rubrik, intro }: Props) {
   const [active, setActive] = useState(0);
   // Pixel overlay: visible on load, fades out after reveal completes
   const [pixelFading, setPixelFading] = useState(false);
@@ -98,11 +108,11 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="grain-section relative min-h-screen flex items-center overflow-hidden bg-black">
+    <section className="grain-section relative min-h-screen flex items-center overflow-hidden bg-black py-32">
 
       {/* Right panel */}
       <div
-        className="absolute inset-y-0 right-0 w-[60%] md:w-[57%] z-[1]"
+        className="absolute inset-y-0 right-0 w-[60%] md:w-[57%] z-[1] opacity-35 md:opacity-100"
         style={{
           WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 30%)",
           maskImage: "linear-gradient(to right, transparent 0%, black 30%)",
@@ -133,7 +143,7 @@ export default function Hero() {
             </div>
           ))}
 
-          {/* Pixel reveal overlay — plays once on page load then disappears */}
+          {/* Pixel reveal overlay: plays once on page load then disappears */}
           {!pixelGone && (
             <div
               className="absolute inset-0 pointer-events-none"
@@ -156,19 +166,27 @@ export default function Hero() {
       {/* Section bottom vignette */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
 
-      {/* Text — left side */}
-      <div className="relative z-10 px-8 md:px-20 max-w-xl">
+      {/* Text, left side */}
+      <div className="relative z-10 px-8 md:px-20 max-w-2xl">
         <AnimatedHeroText />
-        <p className="text-white/60 text-lg max-w-md mb-7 leading-snug font-light text-left">
-          Vi på Kom-Fort Bilvård förvandlar din bil. Med bilrekond, polering och lackskydd i Örebro.
+        <p className="text-white/80 text-lg md:text-xl font-light mb-6">
+          Professionell rekond, polering och lackskydd i Örebro
         </p>
+        <h1 className="font-[family-name:var(--font-bebas)] text-3xl md:text-4xl tracking-[0.2em] uppercase text-gold mb-6">
+          {rubrik}
+        </h1>
+        <div className="flex flex-col gap-4 max-w-xl mb-8">
+          {intro.map((s) => (
+            <Stycke key={s.slice(0, 40)} text={s} className="text-white/60 leading-relaxed font-light" />
+          ))}
+        </div>
         <div className="flex gap-4 flex-wrap">
-          <a
-            href="tel:0761943519"
+          <Link
+            href="/boka"
             className="grain relative overflow-hidden bg-gold text-black px-10 py-3 font-bold tracking-widest uppercase text-sm rounded-lg transition-all after:absolute after:inset-0 after:bg-white/20 after:translate-x-[-100%] hover:after:translate-x-0 after:transition-transform after:duration-300"
           >
-            Ring oss!
-          </a>
+            Boka din behandling
+          </Link>
           <Link
             href="/tjanster"
             className="grain-card relative overflow-hidden border border-white/20 text-white/80 px-10 py-3 font-bold tracking-widest uppercase text-sm rounded-lg transition-all hover:border-gold hover:text-gold after:absolute after:inset-0 after:bg-gold/10 after:translate-x-[-100%] hover:after:translate-x-0 after:transition-transform after:duration-300"

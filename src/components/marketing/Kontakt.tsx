@@ -1,14 +1,16 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, startTransition } from "react";
 import { submitContact } from "@/app/actions";
+import { site } from "@/lib/site";
+import Link from "next/link";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 const contactInfo = [
   {
     label: "Telefon",
-    value: "076-194 35 19",
-    href: "tel:0761943519",
+    value: "076-035 38 08",
+    href: "tel:0760353808",
     cta: "Ring oss nu",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-5 h-5">
@@ -29,8 +31,8 @@ const contactInfo = [
   },
   {
     label: "Adress",
-    value: "Lindtorpsvägen 10, Örebro",
-    href: "https://maps.google.com/?q=Lindtorpsvägen+10+702+37+Örebro",
+    value: "Lindtorpsvägen 10, 702 37 Örebro",
+    href: site.karta.lank,
     cta: "Visa på karta",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-5 h-5">
@@ -41,22 +43,34 @@ const contactInfo = [
   },
 ];
 
+
+/**
+ * Skickar formuläret via useActionState utan <form action>. React 19 nollställer
+ * annars fälten när servern svarat, även vid fel. Med onSubmit + startTransition
+ * står allt kvar tills förfrågan lyckats.
+ */
+function skickaUtanNollstallning(action: (fd: FormData) => void) {
+  return (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    startTransition(() => action(fd));
+  };
+}
+
+/** Tjänsterna i formulärets lista (batch 02b grundfix 6, batch 04 grundfix 6). */
+const tjanstVal = ["Handtvätt", "Invändig tvätt", "Helrekond", "Invändig rekond", "Polering med vax", "Komplett paket med lackskydd", "Repborttagning", "Kemtvätt av säten", "Strålkastarpolering", "Glasförsegling", "Företag och avtal", "Annat"];
+
+/**
+ * Kontaktkorten och förfrågningsformuläret. Rubriker, text, karta och FAQ
+ * ligger i src/app/(marketing)/kontakt/page.tsx med text från src/data/kontakt.ts.
+ */
 export default function Kontakt() {
   const [state, action, pending] = useActionState(submitContact, null);
 
   return (
-    <section id="kontakt" className="grain-section py-32 px-8 bg-surface-2 border-t border-gold/10">
+    <section id="kontakt" className="grain-section py-24 px-8 bg-surface-2 border-t border-gold/10">
       <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <FadeIn>
-          <p className="text-gold text-xs tracking-[0.4em] uppercase mb-4 font-mono">— Kontakta oss</p>
-          <h2 className="font-[family-name:var(--font-bebas)] text-6xl md:text-7xl tracking-wide mb-12">
-            BOKA DIN<br />TID IDAG.
-          </h2>
-        </FadeIn>
-
-        {/* Top row: contact cards + form */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Contact cards */}
           <div className="flex flex-col gap-4">
             {contactInfo.map((c, i) => {
@@ -102,7 +116,7 @@ export default function Kontakt() {
                 <p className="text-white/60 text-sm">Vi hör av oss inom kort.</p>
               </div>
             ) : (
-              <form action={action} className="flex flex-col gap-4">
+              <form onSubmit={skickaUtanNollstallning(action)} className="flex flex-col gap-4">
                 <input
                   name="name"
                   type="text"
@@ -122,11 +136,9 @@ export default function Kontakt() {
                   className="bg-surface-1 border border-white/10 text-white/70 px-5 py-4 text-sm focus:outline-none focus:border-gold transition-colors"
                 >
                   <option value="">Välj tjänst</option>
-                  <option>Rekonditionering</option>
-                  <option>Polering</option>
-                  <option>Lackskydd</option>
-                  <option>Biltvätt</option>
-                  <option>Annat</option>
+                  {tjanstVal.map((t) => (
+                    <option key={t}>{t}</option>
+                  ))}
                 </select>
                 <textarea
                   name="message"
@@ -144,39 +156,13 @@ export default function Kontakt() {
                 >
                   {pending ? "Skickar..." : "Skicka förfrågan →"}
                 </button>
+                <p className="text-white/25 text-xs font-mono leading-relaxed">
+                  Läs i vår <Link href="/integritetspolicy" className="text-gold/70 underline underline-offset-4 hover:text-gold transition-colors">integritetspolicy</Link> hur vi hanterar dina uppgifter.
+                </p>
               </form>
             )}
           </FadeIn>
         </div>
-
-        {/* Google Maps — full width */}
-        <FadeIn delay={0.3}>
-          <div className="relative border border-white/8 overflow-hidden">
-            <iframe
-              title="KOM-FORT Bilvård AB"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2042.0!2d15.2!3d59.27!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x465c154d8f0c0001%3A0x1!2sLindtorpsv%C3%A4gen+10%2C+702+37+%C3%96rebro!5e0!3m2!1ssv!2sse!4v1"
-              width="100%"
-              height="340"
-              style={{ border: 0, display: "block", filter: "grayscale(1) invert(0.9) contrast(0.85)" }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-            {/* Overlay chip */}
-            <a
-              href="https://maps.google.com/?q=Lindtorpsvägen+10+702+37+Örebro"
-              target="_blank"
-              rel="noreferrer"
-              className="absolute bottom-4 left-4 flex items-center gap-2 bg-surface-1/90 backdrop-blur-sm border border-gold/30 px-4 py-2 text-xs font-mono text-gold tracking-widest uppercase hover:bg-gold hover:text-black transition-all duration-300"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-3.5 h-3.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-              </svg>
-              Lindtorpsvägen 10, Örebro →
-            </a>
-          </div>
-        </FadeIn>
       </div>
     </section>
   );
